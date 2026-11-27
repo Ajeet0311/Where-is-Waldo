@@ -2,4 +2,4 @@
 
 ## Credits
 
-![Waldo-in-Beach](https://pin.it/1w6iFeObq)
+Images taken from ![vuss.io](https://vuss.io/high-resolution-wheres-waldo-images/)
