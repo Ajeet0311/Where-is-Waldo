@@ -104,7 +104,6 @@ export default function View() {
       </div>
 
       <div className="char-check-cont">
-
         <div className="char-cont">
           <h2>Waldo</h2>
           <img src={waldoPic} alt="Waldo" />
@@ -128,16 +127,11 @@ export default function View() {
           <img src={odlawPic} alt="Odlaw" />
           <div className={odlaw ? "check-green" : "check-red"}></div>
         </div>
-
       </div>
 
-      <div className='view-timer'>
+      <div className="view-timer"></div>
 
-			</div>
-
-      <div>
-				{allFound && <h2>You found them all!</h2>}
-			</div>
+      <div>{allFound && <h2>You found them all!</h2>}</div>
     </div>
   );
 }
