@@ -1,7 +1,12 @@
 import { useRef, useState } from "react";
-import beach from "../assets/beach.jpeg";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import "../styles/view.css";
+
+import beach from "../assets/scenes/beach.jpeg";
+import waldoPic from "../assets/characters/waldo.jpg";
+import wendaPic from "../assets/characters/wenda.jpg";
+import wizardPic from "../assets/characters/wizard.jpg";
+import odlawPic from "../assets/characters/odlaw.jpg";
 
 function checkChar(x, y, charX, charY, charRadius) {
   const distX = charX - x;
@@ -14,13 +19,13 @@ function checkChar(x, y, charX, charY, charRadius) {
 
 export default function View() {
   const [waldo, setWaldo] = useState(false);
-  const [welda, setWelda] = useState(false);
+  const [wenda, setwenda] = useState(false);
   const [odlaw, setOdlaw] = useState(false);
   const [wizard, setWizard] = useState(false);
 
   const imgRef = useRef(null);
 
-  const allFound = waldo && welda && odlaw && wizard;
+  const allFound = waldo && wenda && odlaw && wizard;
 
   function handleCoordinates(e) {
     if (allFound) {
@@ -48,10 +53,10 @@ export default function View() {
         }
       }
 
-      if (!welda) {
+      if (!wenda) {
         if (checkChar(x, y, 1989, 684, 900)) {
-          setWelda(true);
-          console.log("Found Welda");
+          setwenda(true);
+          console.log("Found wenda");
         }
       }
 
@@ -99,13 +104,40 @@ export default function View() {
       </div>
 
       <div className="char-check-cont">
-        <p>Found waldo? {waldo ? "yes" : "no"}</p>
-        <p>Found welda? {welda ? "yes" : "no"}</p>
-        <p>Found odlaw? {odlaw ? "yes" : "no"}</p>
-        <p>Found wizard? {wizard ? "yes" : "no"}</p>
 
-        {allFound && <p>You found them all!</p>}
+        <div className="char-cont">
+          <h2>Waldo</h2>
+          <img src={waldoPic} alt="Waldo" />
+          <div className={waldo ? "check-green" : "check-red"}></div>
+        </div>
+
+        <div className="char-cont">
+          <h2>Wenda</h2>
+          <img src={wendaPic} alt="Wenda" />
+          <div className={wenda ? "check-green" : "check-red"}></div>
+        </div>
+
+        <div className="char-cont">
+          <h2>Wizard</h2>
+          <img src={wizardPic} alt="Wizard" />
+          <div className={wizard ? "check-green" : "check-red"}></div>
+        </div>
+
+        <div className="char-cont">
+          <h2>Odlaw</h2>
+          <img src={odlawPic} alt="Odlaw" />
+          <div className={odlaw ? "check-green" : "check-red"}></div>
+        </div>
+
       </div>
+
+      <div className='view-timer'>
+
+			</div>
+
+      <div>
+				{allFound && <h2>You found them all!</h2>}
+			</div>
     </div>
   );
 }
