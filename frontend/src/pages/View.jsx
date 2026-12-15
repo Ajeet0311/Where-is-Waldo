@@ -2,11 +2,11 @@ import { useRef, useState } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import "../styles/view.css";
 
-import beach from "../assets/scenes/beach.jpeg";
-import waldoPic from "../assets/characters/waldo.jpg";
-import wendaPic from "../assets/characters/wenda.jpg";
-import wizardPic from "../assets/characters/wizard.jpg";
-import odlawPic from "../assets/characters/odlaw.jpg";
+import beach from "../../assets/scenes/beach.jpeg";
+import waldoPic from "../../assets/characters/waldo.jpg";
+import wendaPic from "../../assets/characters/wenda.jpg";
+import wizardPic from "../../assets/characters/wizard.jpg";
+import odlawPic from "../../assets/characters/odlaw.jpg";
 
 function checkChar(x, y, charX, charY, charRadius) {
   const distX = charX - x;

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import "../../styles/nav.css";
+import "../styles/nav.css";
 
 function Nav() {
   return (
