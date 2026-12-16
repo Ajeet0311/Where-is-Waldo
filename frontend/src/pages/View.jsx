@@ -1,33 +1,49 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
+import { useParams } from "react-router";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import "../styles/view.css";
 
-import beach from "../../assets/scenes/beach.jpeg";
-import waldoPic from "../../assets/characters/waldo.jpg";
-import wendaPic from "../../assets/characters/wenda.jpg";
-import wizardPic from "../../assets/characters/wizard.jpg";
-import odlawPic from "../../assets/characters/odlaw.jpg";
-
-function checkChar(x, y, charX, charY, charRadius) {
-  const distX = charX - x;
-  const distY = charY - y;
-
-  const clickedCircle = distX * distX + distY * distY;
-
-  return clickedCircle <= charRadius;
-}
-
 export default function View() {
+  const { slug } = useParams();
+
+  const [scene, setScene] = useState(undefined);
+  const [loading, setLoading] = useState(true);
+
   const [waldo, setWaldo] = useState(false);
-  const [wenda, setwenda] = useState(false);
+  const [wenda, setWenda] = useState(false);
   const [odlaw, setOdlaw] = useState(false);
   const [wizard, setWizard] = useState(false);
+
+  const charStatus = {
+    waldo: waldo,
+    wenda: wenda,
+    odlaw: odlaw,
+    wizard: wizard,
+  };
 
   const imgRef = useRef(null);
 
   const allFound = waldo && wenda && odlaw && wizard;
 
-  function handleCoordinates(e) {
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch(
+          `${import.meta.env.VITE_API_URL}/scene/${slug}`,
+        );
+        if (res.ok) {
+          const data = await res.json();
+          setScene(data.scene);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [slug]);
+
+  async function handleCoordinates(e) {
     if (allFound) {
       console.log("Already found'em all!");
       return;
@@ -45,35 +61,47 @@ export default function View() {
 
     console.log(`X : ${x} Y : ${y}`);
 
-    if (x && y) {
-      if (!waldo) {
-        if (checkChar(x, y, 1585, 636, 2500)) {
-          setWaldo(true);
-          console.log("Found Waldo");
+    try {
+      const res = await fetch(`
+				${import.meta.env.VITE_API_URL}/scene/${slug}/check?x=${x}&y=${y}
+			`);
+      if (res.ok) {
+        const data = await res.json();
+        // check if hit ? if yes then who ?
+        if (data.hit) {
+          if (data.name === "waldo") setWaldo(true);
+          if (data.name === "wenda") setWenda(true);
+          if (data.name === "wizard") setWizard(true);
+          if (data.name === "odlaw") setOdlaw(true);
+        } else {
+          console.log("miss hit");
         }
       }
-
-      if (!wenda) {
-        if (checkChar(x, y, 1989, 684, 900)) {
-          setwenda(true);
-          console.log("Found wenda");
-        }
-      }
-
-      if (!odlaw) {
-        if (checkChar(x, y, 272, 604, 2500)) {
-          setOdlaw(true);
-          console.log("Found Odlaw");
-        }
-      }
-
-      if (!wizard) {
-        if (checkChar(x, y, 694, 606, 2500)) {
-          setWizard(true);
-          console.log("Found Wizard");
-        }
-      }
+    } catch (error) {
+      console.log(error);
     }
+  }
+
+  function getSrc(entity, who) {
+    if (entity === "scene") {
+      return `../../assets/scenes/${who}.jpeg`;
+    } else if (entity === "char") {
+      return `../../assets/characters/${who}.jpg`;
+    } else return;
+  }
+
+  if (loading)
+    return (
+      <div className="status-msg">
+        <p>Fetching scenes...</p>
+      </div>
+    );
+  if (!loading && scene === undefined) {
+    return (
+      <div className="status-msg">
+        <p>Scene unavailable.</p>
+      </div>
+    );
   }
 
   return (
@@ -95,7 +123,7 @@ export default function View() {
           >
             <img
               ref={imgRef}
-              src={beach}
+              src={getSrc("scene", scene.slug)}
               alt="Waldo in the Beach"
               className="img-container"
             />
@@ -104,32 +132,18 @@ export default function View() {
       </div>
 
       <div className="char-check-cont">
-        <div className="char-cont">
-          <h2>Waldo</h2>
-          <img src={waldoPic} alt="Waldo" />
-          <div className={waldo ? "check-green" : "check-red"}></div>
-        </div>
-
-        <div className="char-cont">
-          <h2>Wenda</h2>
-          <img src={wendaPic} alt="Wenda" />
-          <div className={wenda ? "check-green" : "check-red"}></div>
-        </div>
-
-        <div className="char-cont">
-          <h2>Wizard</h2>
-          <img src={wizardPic} alt="Wizard" />
-          <div className={wizard ? "check-green" : "check-red"}></div>
-        </div>
-
-        <div className="char-cont">
-          <h2>Odlaw</h2>
-          <img src={odlawPic} alt="Odlaw" />
-          <div className={odlaw ? "check-green" : "check-red"}></div>
-        </div>
+        {scene.characters.map((char) => (
+          <div key={char.id} className="char-cont">
+            <h2>{char.name}</h2>
+            <img src={getSrc("char", char.name)} alt={char.name} />
+            <div
+              className={charStatus[char.name] ? "check-green" : "check-red"}
+            ></div>
+          </div>
+        ))}
       </div>
 
-      <div className="view-timer"></div>
+      <div className="view-timer">Timer</div>
 
       <div>{allFound && <h2>You found them all!</h2>}</div>
     </div>
