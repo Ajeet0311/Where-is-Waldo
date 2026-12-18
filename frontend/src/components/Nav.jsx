@@ -1,24 +1,21 @@
-import { Link } from "react-router";
-
+import { NavLink } from "react-router";
 import "../styles/nav.css";
 
-function Nav() {
+export default function Nav() {
   return (
     <nav>
       <h1>Where might waldo be ?</h1>
       <div className="links">
-        <Link to={"/"}>
+        <NavLink to={"/"}>
           <h2>Home</h2>
-        </Link>
-        <Link to={"/leaderboards"}>
+        </NavLink>
+        <NavLink to={"/leaderboards"}>
           <h2>Leaderboards</h2>
-        </Link>
-        <Link to={"/about"}>
+        </NavLink>
+        <NavLink to={"/about"}>
           <h2>About Waldo</h2>
-        </Link>
+        </NavLink>
       </div>
     </nav>
   );
 }
-
-export default Nav;
