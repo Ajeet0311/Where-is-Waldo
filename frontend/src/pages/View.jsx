@@ -226,9 +226,9 @@ export default function View() {
   // get source
   function getSrc(entity, who) {
     if (entity === "scene") {
-      return `/public/assets/scenes/${who}.jpg`;
+      return `/assets/scenes/${who}.jpg`;
     } else if (entity === "char") {
-      return `/public/assets/characters/${who}.jpg`;
+      return `/assets/characters/${who}.jpg`;
     } else return;
   }
 
