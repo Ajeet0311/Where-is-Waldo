@@ -173,7 +173,7 @@ export default function View() {
       ((e.clientY - rec.top) / rec.height) * img.naturalHeight,
     );
 
-    console.log({x, y})
+    console.log({ x, y });
 
     // WIP
     try {
