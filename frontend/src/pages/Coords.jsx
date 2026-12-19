@@ -25,7 +25,7 @@ export default function Coords() {
   // get source
   function getSrc(entity, who) {
     if (entity === "scene") {
-      return `../../assets/scenes/${who}.jpeg`;
+      return `../../assets/scenes/${who}.jpg`;
     } else if (entity === "char") {
       return `../../assets/characters/${who}.jpg`;
     } else return;

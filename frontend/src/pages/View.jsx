@@ -173,7 +173,7 @@ export default function View() {
       ((e.clientY - rec.top) / rec.height) * img.naturalHeight,
     );
 
-    // console.log({x, y})
+    console.log({x, y})
 
     // WIP
     try {
@@ -226,7 +226,7 @@ export default function View() {
   // get source
   function getSrc(entity, who) {
     if (entity === "scene") {
-      return `../../assets/scenes/${who}.jpeg`;
+      return `../../assets/scenes/${who}.jpg`;
     } else if (entity === "char") {
       return `../../assets/characters/${who}.jpg`;
     } else return;
